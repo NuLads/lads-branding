@@ -1,0 +1,39 @@
+% LA∂S Paper Figure Branding — LaTeX Macros
+% Copy these definitions into your paper's preamble (or \input{lads_badge}).
+% Requires: \usepackage{xcolor, graphicx}
+% Optional (for corner overlay on existing figures): \usepackage{tikz}
+
+\definecolor{ladsnavy}{HTML}{09275D}
+\definecolor{ladsteal}{HTML}{367CA8}
+\definecolor{ladsslate}{HTML}{385075}
+
+% 1. Inline / caption text mark: \lads
+%    Example: "Simulated events in the \lads{} detector."
+\newcommand{\lads}{%
+  \textsf{\textbf{\textcolor{ladsnavy}{LA}}%
+  \textcolor{ladsteal}{$\partial$}%
+  \textbf{\textcolor{ladsnavy}{S}}}%
+}
+
+% 2. Vector PDF stamp inclusion (recommended default: lads_wordmark_color):
+%    \ladsstamp{lads_wordmark_color}
+%    \ladsstamp[height=1.25em]{lads_wordmark_dark}
+%    Make sure pdf/ (or lads_branding/assets/pdf/) is on \graphicspath.
+\newcommand{\ladsstamp}[2][height=1.15em]{%
+  \raisebox{-0.2em}{\includegraphics[#1]{#2}}%
+}
+
+% 3. Corner-stamp any existing figure PDF using TikZ (no Python rerun needed):
+%    Use lads_wordmark_color.pdf on light plots, lads_wordmark_dark.pdf on dark heatmaps.
+% \begin{figure}[t]
+%   \centering
+%   \begin{tikzpicture}
+%     \node[anchor=south west, inner sep=0] (fig) at (0,0)
+%       {\includegraphics[width=0.85\linewidth]{my_plot.pdf}};
+%     \begin{scope}[x={(fig.south east)}, y={(fig.north west)}]
+%       \node[anchor=north west, inner sep=6pt] at (0.04, 0.96)
+%         {\includegraphics[height=1.15em]{lads_wordmark_color.pdf}};
+%     \end{scope}
+%   \end{tikzpicture}
+%   \caption{Distribution measured with the \lads{} prototype.}
+% \end{figure}
